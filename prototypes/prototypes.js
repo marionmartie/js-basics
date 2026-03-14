@@ -1,21 +1,14 @@
 let animal = {
     eats: true,
-    walk() {
-        if (!this.isSleeping) {
-            console.log("I walk");
-        }
-    },
-    sleep() {
-        this.isSleeping = true;
-    },
 };
 
 let rabbit = {
-    name: "White rabbit",
+    jumps: true,
     __proto__: animal,
 };
 
-rabbit.sleep()
+// Object.keys only returns own keys
+console.log(Object.keys(rabbit)); //jumps
 
-console.log(rabbit.isSleeping); //true
-console.log(animal.isSleeping); //undefined, it does not exist in animal
+// for... in loops over both own keys and inherited keys
+for (let prop in rabbit) console.log(prop); //jumps, then eats
