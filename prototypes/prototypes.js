@@ -7,8 +7,12 @@ let rabbit = {
     __proto__: animal,
 };
 
-// Object.keys only returns own keys
-console.log(Object.keys(rabbit)); //jumps
+for(let prop in rabbit) {
+    let isOwn = rabbit.hasOwnProperty(prop);
 
-// for... in loops over both own keys and inherited keys
-for (let prop in rabbit) console.log(prop); //jumps, then eats
+    if (isOwn) {
+        console.log(`Our: ${prop}`); //Our: jumps
+    } else {
+        console.log(`Inherited: ${prop}`); //Inherited: eats
+    }
+}
